@@ -1,0 +1,63 @@
+
+[workspace]
+members = [
+    "crates/common",
+    "crates/storage",
+    "crates/queue",
+    "crates/api",
+    "crates/worker",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.54.2", features = ["full"] }
+async-trait = "0.1.92"
+
+# HTTP
+axum = "0.8.9"
+tower = "0.5.3"
+tower-http = { version = "0.7.1", features = ["cors", "trace"] }
+
+# Serialization
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+# Database
+sqlx = { version = "0.9.1", features = [
+    "runtime-tokio",
+    "tls-rustls-ring",
+    "postgres",
+    "uuid",
+    "json",
+    "macros",
+    "migrate",
+] }
+
+# Redis
+redis = { version = "1.8.5", features = ["tokio-comp"] }
+
+# Common types
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+# Error handling
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+
+# Configuration
+dotenvy = "0.15.7"
+
+# Observability
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = [
+    "env-filter",
+    "fmt",
+] }
+
+# Testing
+tokio-test = "0.4.6"
